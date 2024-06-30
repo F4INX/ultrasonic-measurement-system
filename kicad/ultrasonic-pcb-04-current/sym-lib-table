@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "ultrasonic-pcb")(type "KiCad")(uri "${KIPRJMOD}/ultrasonic-pcb.kicad_sym")(options "")(descr ""))
-)

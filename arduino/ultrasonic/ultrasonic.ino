@@ -95,7 +95,7 @@ void loop() {
     }
   }
   /* If measurement mode (short press of ON button) */
-  if (n <= 5) {
+  if (n < 5) {
     float dist = max_at * speed / 2E6;  // µs + round-trip;
     float height = eeprom_data.cal_dist - dist;
     /* Serial */
@@ -113,15 +113,45 @@ void loop() {
     /* LCD */
     lcd.clear();
     lcd.setCursor(0,0);
-    lcd.print("Height: ");
+    lcd.print("Hauteur : ");
     lcd.print(height);
+  }
+  /* Else, just before entering calibration mode */
+  else if (n < 10) {
+    float dist = max_at * speed / 2E6;  // µs + round-trip;
+    float height = eeprom_data.cal_dist - dist;
+    /* Serial */
+    Serial.print("dist: ");
+    Serial.println(dist);
+    Serial.print("height: ");
+    Serial.println(height);
+    Serial.print("max_rx: ");
+    Serial.println(max_rx);
+    Serial.print("max_i: ");
+    Serial.println(max_i);
+    Serial.print("max_at: ");
+    Serial.println(max_at);
+    Serial.println("");
+    /* LCD */
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Hauteur : ");
+    lcd.print(height);
+    lcd.setCursor(0, 1);
+    lcd.print("Cal dans ");
+    lcd.print(10 - n);
+    lcd.print(" secondes");
   }
   /* Else, calibration mode (long press of ON button) */
   else {
+    /* 2.0 to 0 step 0.05 and loop back after 0 */
+    float cal_to_dist = 2.0 - 0.05 * ((n - 10) % (200 / 5 + 1));
     /* EEPROM */
-    eeprom_data.cal_dist = max_at * speed / 2E6;  // µs + round-trip
+    eeprom_data.cal_dist = cal_to_dist + max_at * speed / 2E6;  // µs + round-trip
     EEPROM.put(0, eeprom_data);
     /* Serial */
+    Serial.print("cal-to-dist: ");
+    Serial.println(cal_to_dist);
     Serial.print("cal-dist: ");
     Serial.println(eeprom_data.cal_dist);
     Serial.print("max_rx: ");
@@ -133,9 +163,14 @@ void loop() {
     Serial.println("");
     /* LCD */
     lcd.clear();
-    lcd.setCursor(0,0);
-    lcd.print("Cal dist: ");
+    lcd.setCursor(0, 0);
+    lcd.print("Cal sur : ");
+    lcd.print(cal_to_dist);
+    lcd.print(" m");
+    lcd.setCursor(0, 1);
+    lcd.print("Cal dist : ");
     lcd.print(eeprom_data.cal_dist);
+    lcd.print(" m");
   }
   /* Wait */
   delay(1000);

@@ -1,5 +1,7 @@
 /* Needs MCP9808 by Jack Christensen v1.2.0. */
 #include <MCP9808.h>
+/* Needs LiquidCrystal I2C v1.1.2. */
+#include <LiquidCrystal_I2C.h>
 
 const int TX_A = 14;
 const int TX_B = 15;
@@ -7,6 +9,10 @@ const int RX   = A2;
 const int TRIG = 17;  // Dedicated output for scope triggering.
 
 MCP9808 tempSensor;
+
+const int cols = 20;
+const int rows = 4;
+LiquidCrystal_I2C lcd(0x27, cols, rows);  // Set the LCD address to 0x27 for a 20 chars and 4 line.
 
 void setup() {
   /* Serial */
@@ -23,6 +29,9 @@ void setup() {
   ADC0.CTRLC = ADC_SAMPCAP_bm | VDD | ADC_PRESC_DIV16_gc;       /* ADC clock between 50-1500 kHz, CPU at 16 MHz. */
   ADC0.MUXPOS = 1;  /* Arduino A2 is microcontroller number 1. */
   ADC0.COMMAND |= ADC_STCONV_bm;
+  /* LCD config */
+  lcd.init();
+  lcd.backlight();
 }
 
 void loop() {
@@ -74,6 +83,7 @@ void loop() {
       max_i = i;
     }
   }
+  /* Serial */
   Serial.print("dist: ");
   Serial.println(max_at * speed / 2E6);  // µs + round-trip
   Serial.print("max_rx: ");
@@ -83,5 +93,11 @@ void loop() {
   Serial.print("max_at: ");
   Serial.println(max_at);
   Serial.println("");
+  /* LCD */
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Distance: ");
+  lcd.print(max_at * speed / 2E6);  // µs + round-trip
+  /* Wait */
   delay(1000);
 }

@@ -30,22 +30,20 @@ void loop() {
   float temperature = 25;
   if (tempSensor.read() == 0) {
     temperature = tempSensor.tAmbient / 16.0;
-    Serial.print("Temperature: ");
-    Serial.print(temperature);
-    Serial.println(" °C.");
+    Serial.print("temperature: ");
+    Serial.println(temperature);
   }
   else {
-    Serial.println("Can't read temperature, defaults to ");
-    Serial.print(temperature);
-    Serial.println("°C.");
+    Serial.println("error: can't read temperature, default value");
+    Serial.print("temperature: ");
+    Serial.println(temperature);
   }
   /* Speed of sound */
   float speed = 331.3 * sqrt(1 + temperature/273.15);
-  Serial.print("Speed of sound: ");
-  Serial.print(speed);
-  Serial.println(" m/s.");
+  Serial.print("sound_speed: ");
+  Serial.println(speed);
   /* Measurement */
-  Serial.print("Start.\n");
+  // Serial.print("Start.\n");
   unsigned long start = micros();
   digitalWrite(TRIG, 1);
   digitalWrite(TRIG, 0);
@@ -76,14 +74,14 @@ void loop() {
       max_i = i;
     }
   }
-  Serial.print("Max received: ");
-  Serial.print(max_rx);
-  Serial.print(" at ");
-  Serial.print(max_at * speed / 2E6);  // µs + round-trip
-  Serial.print(" m (");
-  Serial.print(max_i);
-  Serial.print(", ");
-  Serial.print(max_at);
-  Serial.println(" µs).");
+  Serial.print("dist: ");
+  Serial.println(max_at * speed / 2E6);  // µs + round-trip
+  Serial.print("max_rx: ");
+  Serial.println(max_rx);
+  Serial.print("max_i: ");
+  Serial.println(max_i);
+  Serial.print("max_at: ");
+  Serial.println(max_at);
+  Serial.println("");
   delay(1000);
 }

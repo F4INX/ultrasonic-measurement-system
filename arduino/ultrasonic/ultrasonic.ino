@@ -1,3 +1,5 @@
+/* Arduino base libraries */
+#include <EEPROM.h>
 /* Needs MCP9808 by Jack Christensen v1.2.0. */
 #include <MCP9808.h>
 /* Needs LiquidCrystal I2C v1.1.2. */
@@ -9,6 +11,11 @@ const int RX   = A2;
 const int TRIG = 17;  // Dedicated output for scope triggering.
 
 MCP9808 tempSensor;
+
+struct EEPROM_Data {
+  float cal_dist = 0;
+};
+EEPROM_Data eeprom_data;
 
 const int cols = 20;
 const int rows = 4;
@@ -29,10 +36,14 @@ void setup() {
   ADC0.CTRLC = ADC_SAMPCAP_bm | VDD | ADC_PRESC_DIV16_gc;       /* ADC clock between 50-1500 kHz, CPU at 16 MHz. */
   ADC0.MUXPOS = 1;  /* Arduino A2 is microcontroller number 1. */
   ADC0.COMMAND |= ADC_STCONV_bm;
+  /* EEPROM data */
+  EEPROM.get(0, eeprom_data);
   /* LCD config */
   lcd.init();
   lcd.backlight();
 }
+
+int n = 0;
 
 void loop() {
   /* Temperature */
@@ -83,21 +94,50 @@ void loop() {
       max_i = i;
     }
   }
-  /* Serial */
-  Serial.print("dist: ");
-  Serial.println(max_at * speed / 2E6);  // µs + round-trip
-  Serial.print("max_rx: ");
-  Serial.println(max_rx);
-  Serial.print("max_i: ");
-  Serial.println(max_i);
-  Serial.print("max_at: ");
-  Serial.println(max_at);
-  Serial.println("");
-  /* LCD */
-  lcd.clear();
-  lcd.setCursor(0,0);
-  lcd.print("Distance: ");
-  lcd.print(max_at * speed / 2E6);  // µs + round-trip
+  /* If measurement mode (short press of ON button) */
+  if (n <= 5) {
+    float dist = max_at * speed / 2E6;  // µs + round-trip;
+    float height = eeprom_data.cal_dist - dist;
+    /* Serial */
+    Serial.print("dist: ");
+    Serial.println(dist);
+    Serial.print("height: ");
+    Serial.println(height);
+    Serial.print("max_rx: ");
+    Serial.println(max_rx);
+    Serial.print("max_i: ");
+    Serial.println(max_i);
+    Serial.print("max_at: ");
+    Serial.println(max_at);
+    Serial.println("");
+    /* LCD */
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Height: ");
+    lcd.print(height);
+  }
+  /* Else, calibration mode (long press of ON button) */
+  else {
+    /* EEPROM */
+    eeprom_data.cal_dist = max_at * speed / 2E6;  // µs + round-trip
+    EEPROM.put(0, eeprom_data);
+    /* Serial */
+    Serial.print("cal-dist: ");
+    Serial.println(eeprom_data.cal_dist);
+    Serial.print("max_rx: ");
+    Serial.println(max_rx);
+    Serial.print("max_i: ");
+    Serial.println(max_i);
+    Serial.print("max_at: ");
+    Serial.println(max_at);
+    Serial.println("");
+    /* LCD */
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Cal dist: ");
+    lcd.print(eeprom_data.cal_dist);
+  }
   /* Wait */
   delay(1000);
+  n++;
 }

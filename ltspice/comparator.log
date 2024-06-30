@@ -1,0 +1,28 @@
+Circuit: * N:\hadrien\Electronique\2023-Hauteur-cuve-ultrasons\comparator.asc
+
+Per .tran options, skipping operating point for transient analysis.
+.step freq=100
+Heightened Def Con from 0.00485286 to 0.00485286
+Heightened Def Con from 0.0148575 to 0.0148575
+.step freq=316.228
+.step freq=1000
+.step freq=3162.28
+.step freq=10000
+
+Date: Fri Aug 18 22:23:44 2023
+Total elapsed time: 2.782 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 2913
+traniter = 2913
+tranpoints = 1200
+accept = 1147
+rejected = 53
+matrix size = 11
+fillins = 0
+solver = Normal
+Matrix Compiler1:      25 opcodes  0.2/[0.1]/0.1
+Matrix Compiler2: 829 bytes object code size  0.1/0.2/[0.1]
+

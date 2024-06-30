@@ -1,0 +1,25 @@
+Circuit: * N:\hadrien\Electronique\2023-Hauteur-cuve-ultrasons\amplifier-new-v2.asc
+
+Direct Newton iteration for .op point succeeded.
+
+g: v(aop1)=(13.8682dB,-171.103°) at 40000
+gmax: MAX(abs(v(aop1)))=(13.9433dB,0°) FROM 20000 TO 60000
+f0: freq=(95.563dB,0°) at 60000
+
+
+Date: Fri Sep 01 08:05:25 2023
+Total elapsed time: 0.186 seconds.
+
+tnom = 27
+temp = 27
+method = trap
+totiter = 3
+traniter = 0
+tranpoints = 0
+accept = 0
+rejected = 0
+matrix size = 29
+fillins = 12
+solver = Normal
+Matrix Compiler1:     101 opcodes
+Matrix Compiler2: 2.60 KB object code size

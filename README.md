@@ -12,14 +12,14 @@ The following schematic shows the principle. In the control box, a push button a
   <tr>
     <th>Signal</th>
     <th>LCD</th>
-    <th>Battery+Push</th>
+    <th>Battery + Push button</th>
     <th>Color (RJ45 cable)</th>
     <th>Color (Box wire)</th>
     <th>Arduino</th>
   </tr>
   <tr>
     <td>Vbatt</td>
-    <td>Vbatt</td>
+    <td></td>
     <td>Vbatt</td>
     <td>Blue solid</td>
     <td>White</td>
@@ -28,7 +28,7 @@ The following schematic shows the principle. In the control box, a push button a
   <tr>
     <td>Vcc</td>
     <td>Vcc</td>
-    <td>Vcc</td>
+    <td></td>
     <td>Blue white stripe</td>
     <td>Red</td>
     <td>+5V</td>
@@ -36,7 +36,7 @@ The following schematic shows the principle. In the control box, a push button a
   <tr>
     <td>SCL</td>
     <td>SCL</td>
-    <td>SCL</td>
+    <td></td>
     <td>Orange solid</td>
     <td>Yellow</td>
     <td>SCL/D19</td>
@@ -44,7 +44,7 @@ The following schematic shows the principle. In the control box, a push button a
   <tr>
     <td>SDA</td>
     <td>SDA</td>
-    <td>SDA</td>
+    <td></td>
     <td>Green solid</td>
     <td>Green</td>
     <td>SDA/D18</td>

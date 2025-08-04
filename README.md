@@ -87,38 +87,38 @@ The following schematic shows the principle. In the control box, a push button a
 
 ## Tests of prototype
 
-<img src="pictures/20231226_094341_compressed.jpg" title="" alt="20231226_094341_compressed.jpg" data-align="center">
+<img src="pictures/20231226_094341_compressed.jpg" data-align="center">
 
-<img src="pictures/20231226_094330_compressed.jpg" title="" alt="20231226_094330.jpg" data-align="center">
+<img src="pictures/20231226_094330_compressed.jpg" data-align="center">
 
 ## Addition of the LCD
 
 The initial prototype did not support LCD display and send the measurements on a serial link. The LCD was added thereafter.
 
-<img src="pictures/20240405_135526.jpg" title="" alt="20240405_135526.jpg" data-align="center">
+<img src="pictures/20240405_135526_compressed.jpg" data-align="center">
 
-<img src="pictures/20240405_135557.jpg" title="" alt="20240405_135557.jpg" data-align="center">
+<img src="pictures/20240405_135557_compressed.jpg" data-align="center">
 
-<img src="pictures/20240405_135608.jpg" title="" alt="20240405_135608.jpg" data-align="center">
+<img src="pictures/20240405_135608_compressed.jpg" data-align="center">
 
 ## Put into a box
 
-<img src="pictures/20240405_160736.jpg" title="" alt="20240405_160736.jpg" data-align="center">
+<img src="pictures/20240405_160736_compressed.jpg" data-align="center">
 
-<img src="pictures/20240405_165144_unblurred.jpg" title="" alt="20240405_165144_unblurred.jpg" data-align="center">
+<img src="pictures/20240405_165144_unblurred.jpg" data-align="center">
 
 ## Installation
 
-<img title="" src="pictures/20240406_151229.jpg" alt="20240406_151229.jpg" data-align="center">
+<img src="pictures/20240406_151229_compressed.jpg" data-align="center">
 
-<img title="" src="pictures/20240406_160819.jpg" alt="20240406_160819.jpg" data-align="center">
+<img src="pictures/20240406_160819_compressed.jpg" data-align="center">
 
-<img src="pictures/20240406_163359.jpg" title="" alt="20240406_163359.jpg" data-align="center">
+<img src="pictures/20240406_163359_compressed.jpg" data-align="center">
 
-<img src="pictures/20240406_162127.jpg" title="" alt="20240406_162127.jpg" data-align="center">
+<img src="pictures/20240406_162127_compressed.jpg" data-align="center">
 
 ## Use demonstration
 
-<img title="" src="pictures/20240406_182116.jpg" alt="20240406_182116.jpg" data-align="center">
+<img title="" src="pictures/20240406_182116_compressed.jpg" data-align="center">
 
-<img title="" src="pictures/20240406_182123.jpg]" alt="20240406_182123.jpg]" data-align="center">
+<img title="" src="pictures/20240406_182123_compressed.jpg" data-align="center">

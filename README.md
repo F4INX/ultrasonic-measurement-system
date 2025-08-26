@@ -6,7 +6,7 @@ The following schematic shows the principle. In the control box, a push button a
 
 <img src="schematics/wiring.svg" title="" alt="wiring.svg" data-align="center">
 
-# Connections table
+## Connections table
 
 <table border="1">
   <tr>
@@ -83,7 +83,7 @@ The following schematic shows the principle. In the control box, a push button a
   </tr>
 </table>
 
-# Schematic
+## Schematic
 
 <img src="kicad/ultrasonic-pcb/ultrasonic-pcb.svg" data-align="center">
 
@@ -105,21 +105,21 @@ A connector provides a serial link, eventually not used.
 
 Grounded through holes are provided for mounting, eventually not used.
 
-# Board
+## Board
 
 ![ultrasonic-pcb.kicad_pcb.png](N:\hadrien\CLOUD\Electronique\Réalisations\2025-Hauteur-cuve-ultrasons\kicad\ultrasonic-pcb\ultrasonic-pcb.kicad_pcb.png)
 
 Routing was performed using 2 layers, the bottom layer being a solid ground plane, and with crossings as short as possible, like advised in [](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/1207-seven-habits-of-successful-2-layer-board-designers) .
 
-# Pictures
+## Pictures
 
-## Tests of prototype
+### Tests of prototype
 
 <img src="pictures/20231226_094341_compressed.jpg" data-align="center">
 
 <img src="pictures/20231226_094330_compressed.jpg" data-align="center">
 
-## Addition of the LCD
+### Addition of the LCD
 
 The initial prototype did not support LCD display and send the measurements on a serial link. The LCD was added thereafter.
 
@@ -129,13 +129,13 @@ The initial prototype did not support LCD display and send the measurements on a
 
 <img src="pictures/20240405_135608_compressed.jpg" data-align="center">
 
-## Put into a box
+### Put into a box
 
 <img src="pictures/20240405_160736_compressed.jpg" data-align="center">
 
 <img src="pictures/20240405_165144_unblurred.jpg" data-align="center">
 
-## Installation
+### Installation
 
 <img src="pictures/20240406_151229_compressed.jpg" data-align="center">
 
@@ -145,7 +145,7 @@ The initial prototype did not support LCD display and send the measurements on a
 
 <img src="pictures/20240406_162127_compressed.jpg" data-align="center">
 
-## Use demonstration
+### Use demonstration
 
 <img title="" src="pictures/20240406_182116_compressed.jpg" data-align="center">
 

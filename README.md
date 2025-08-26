@@ -105,6 +105,12 @@ A connector provides a serial link, eventually not used.
 
 Grounded through holes are provided for mounting, eventually not used.
 
+# Board
+
+![ultrasonic-pcb.kicad_pcb.png](N:\hadrien\CLOUD\Electronique\Réalisations\2025-Hauteur-cuve-ultrasons\kicad\ultrasonic-pcb\ultrasonic-pcb.kicad_pcb.png)
+
+Routing was performed using 2 layers, the bottom layer being a solid ground plane, and with crossings as short as possible, like advised in [](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/1207-seven-habits-of-successful-2-layer-board-designers) .
+
 # Pictures
 
 ## Tests of prototype
